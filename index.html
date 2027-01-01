@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.deepseek.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>MindLab · AI 陪伴空间</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+<main id="lab" class="intro-active">
+  <header class="mast">
+    <button id="home" class="brand" aria-label="返回产品介绍"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>MindLab</button>
+    <div class="actions">
+      <button id="search" aria-label="搜索技能"><span class="symbol lens"></span><span>搜索</span></button>
+      <button id="recent" aria-label="最近对话"><span class="symbol clock"></span><span>最近对话</span></button>
+      <button id="storage" aria-label="保存与同步"><span class="symbol cloud"></span><span>保存与同步</span></button>
+      <button id="about" aria-label="关于 MindLab">i</button>
+    </div>
+  </header>
+  <section id="intro" aria-labelledby="headline">
+    <div class="intro-layout">
+      <div class="intro-copy">
+        <h1 id="headline">有些话，<br>想找个人说说<span>。</span></h1>
+        <p>MindLab 是一个 AI 陪伴空间。聊聊心事，分享照片，或换个角色听听不同的想法。</p>
+        <div id="scenarios" aria-label="选择聊天场景"></div>
+        <button id="enter">开始对话 <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="intro-scene">
+        <img id="hero" alt="戴着红领结的白猫坐在云朵靠垫上">
+        <div id="example" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+  <div id="workspace" inert>
+  <div class="picker-wrap"><section class="picker" aria-label="技能选择">
+    <nav id="categories" aria-label="技能分类"></nav>
+    <div class="wheel">
+      <button id="prev" class="arrow" aria-label="上一个技能"></button>
+      <div id="portraits" aria-label="拖动头像切换技能"></div>
+      <button id="next" class="arrow" aria-label="下一个技能"></button>
+      <div id="hint" role="tooltip" hidden></div>
+    </div>
+  </section></div>
+  <section class="room">
+    <header class="room-head">
+      <button id="detail" aria-label="查看当前技能详情"></button>
+      <button id="expand" aria-expanded="true" aria-label="切换角色">切换角色</button>
+      <button id="mode" hidden></button>
+      <button id="reset"><span class="symbol restart"></span>新对话</button>
+    </header>
+    <div id="messages" role="log" aria-live="polite"></div>
+    <button id="latest" hidden>↓ 回到最新消息</button>
+    <form id="composer">
+      <div id="attachment" hidden></div>
+      <div id="compose-row">
+        <input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+        <button id="upload" type="button" aria-label="上传照片" title="上传照片"></button>
+        <textarea id="input" aria-label="消息" rows="1"></textarea>
+        <button id="send" type="submit" aria-label="发送消息" disabled></button>
+        <button id="stop" type="button" aria-label="停止生成" title="停止生成" hidden></button>
+      </div>
+    </form>
+    <div class="foot">AI 模拟 · 消息由 DeepSeek 处理 · <button id="saveStatus"></button></div>
+  </section>
+  </div>
+  <dialog id="panel">
+    <header><strong id="title"></strong><button id="close" aria-label="关闭">×</button></header>
+    <div id="content"></div>
+  </dialog>
+</main>
+
+</body>
+</html>
